@@ -1,11 +1,9 @@
-
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        PYTHON = "C:\\Users\\VVCE\\AppData\\Local\\Programs\\Python\\Python311\\python.exe"
     }
 
     stages {
@@ -17,13 +15,14 @@ pipeline {
 
         stage('2. Check Python') {
             steps {
-                bat '"%PYTHON%" --version'
+                bat 'where python'
+                bat 'python --version'
             }
         }
 
         stage('3. Application Build & Test') {
             steps {
-                bat '"%PYTHON%" app.py'
+                bat 'python app.py'
             }
         }
 
@@ -43,11 +42,11 @@ pipeline {
 
     post {
         success {
-            echo "Pipeline succeeded! Docker image pushed successfully."
+            echo 'Pipeline executed successfully!'
         }
 
         failure {
-            echo "Pipeline failed. Check the console output."
+            echo 'Pipeline failed. Check console output.'
         }
     }
 }
